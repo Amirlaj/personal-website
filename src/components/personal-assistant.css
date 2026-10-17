@@ -17,9 +17,9 @@
   right: max(28px, env(safe-area-inset-right));
   bottom: max(24px, env(safe-area-inset-bottom));
   display: flex;
-  gap: 11px;
+  gap: 8px;
   align-items: center;
-  padding: 14px 19px;
+  padding: 3px 21px 3px 7px;
   border: 1px solid #c4d2d7;
   border-radius: 40px;
   background: var(--assistant-bg);
@@ -29,8 +29,21 @@
   transition: box-shadow 150ms, transform 150ms;
 }
 .assistant-launcher:hover { transform: translateY(-2px); box-shadow: 0 5px 24px #1b394522; }
-.assistant-launcher svg { width: 19px; height: 19px; }
-.assistant-launcher-dot { width: 6px; height: 6px; border-radius: 50%; background: #739b8b; margin-left: 4px; }
+.assistant-character { display: block; width: 100%; height: 100%; overflow: visible; }
+.assistant-launcher > .assistant-character { width: 56px; height: 61px; flex-shrink: 0; }
+.assistant-character-eyes { transform-box: fill-box; transform-origin: center; animation: assistant-blink 7s infinite; }
+.assistant-character-hand { transform-origin: 61px 68px; }
+.assistant-launcher:is(:hover, :focus-visible) .assistant-character-hand { animation: assistant-wave 700ms ease-in-out 2; }
+
+@keyframes assistant-blink {
+  0%, 43%, 47%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(0.12); }
+}
+@keyframes assistant-wave {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-13deg); }
+  65% { transform: rotate(9deg); }
+}
 .assistant-launcher:focus-visible,
 .assistant-dialog button:focus-visible,
 .assistant-dialog a:focus-visible { outline: 2px solid var(--assistant-accent); outline-offset: 4px; }
@@ -53,7 +66,7 @@
 .assistant-dialog::backdrop { background: #1b283024; }
 .assistant-shell { display: flex; flex-direction: column; height: 100%; }
 .assistant-header { display: flex; align-items: center; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--assistant-line); }
-.assistant-avatar { display: grid; place-items: center; width: 39px; height: 39px; flex-shrink: 0; background: var(--assistant-soft); border: 1px solid var(--assistant-line); border-radius: 50%; font-size: 13px; }
+.assistant-avatar { display: block; width: 44px; height: 48px; flex-shrink: 0; }
 .assistant-heading { flex: 1; }
 .assistant-heading h2 { margin: 0 0 3px; font-size: 14px; font-weight: 400; }
 .assistant-heading p { margin: 0; font-size: 10px; color: var(--assistant-muted); }
@@ -122,4 +135,6 @@
 @media (prefers-reduced-motion: reduce) {
   .assistant-launcher { transition: none; }
   .assistant-launcher:hover { transform: none; }
+  .assistant-character-eyes,
+  .assistant-launcher:is(:hover, :focus-visible) .assistant-character-hand { animation: none; }
 }

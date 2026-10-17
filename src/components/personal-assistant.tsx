@@ -2,15 +2,12 @@
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { MAX_HISTORY_MESSAGES, MAX_QUESTION_LENGTH, type AssistantReply, type ChatMessage } from "../lib/assistant";
+import AssistantCharacter from "./assistant-character";
 import "./personal-assistant.css";
 
 type DisplayMessage = ChatMessage & Partial<Pick<AssistantReply, "links" | "mode" | "notice">>;
 
 const suggestions = ["What have you built?", "Tell me about your experience", "What are your skills?", "How can I get in touch?"];
-
-function ChatIcon() {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H5l-3 2v-10a9 9 0 0 1 18 0Z" /><path d="M7 10h8M7 14h5" /></svg>;
-}
 
 export default function PersonalAssistant() {
   const [open, setOpen] = useState(false);
@@ -123,13 +120,13 @@ export default function PersonalAssistant() {
   return (
     <>
       <button ref={launcher} className="assistant-launcher" type="button" aria-haspopup="dialog" aria-controls="personal-assistant" aria-expanded={open} onClick={() => setOpen(true)}>
-        <ChatIcon /><span>Ask Amir</span><span className="assistant-launcher-dot" aria-hidden="true" />
+        <AssistantCharacter /><span>Ask Amir</span>
       </button>
 
       <dialog ref={dialog} id="personal-assistant" className="assistant-dialog" aria-labelledby="assistant-title" aria-describedby="assistant-subtitle" onCancel={close} onClose={close}>
         <div className="assistant-shell">
           <div className="assistant-header">
-            <span className="assistant-avatar" aria-hidden="true">AL</span>
+            <span className="assistant-avatar"><AssistantCharacter /></span>
             <div className="assistant-heading"><h2 id="assistant-title">Ask Amir</h2><p id="assistant-subtitle">My portfolio assistant</p></div>
             <button className="assistant-icon-button" type="button" onClick={reset} aria-label="Start a new conversation" title="Start over" disabled={messages.length === 0}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" /></svg>
