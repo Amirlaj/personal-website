@@ -9,9 +9,11 @@ The interactive résumé uses [Shayan Pardis's original D3 implementation](https
 ```text
 src/
   app/                Homepage, interactive route, page metadata and global CSS
+  components/         Personal assistant chat and its responsive styles
   content/            Shared profile, projects, skills and links
+  lib/                Portfolio answers, chat types and AI instructions
   interactive/        D3 graph source, icons, styling and upstream licence
-  worker/             Cloudflare Worker entry point
+  worker/             Cloudflare Worker entry point and assistant API
 config/               Interactive build config and hosting metadata helper
 public/               Photos, résumé, fonts, logos and social preview image
   original-portfolio/ Generated graph files; do not edit or commit
@@ -112,4 +114,18 @@ References: [Workers build settings](https://developers.cloudflare.com/workers/c
 The homepage and interactive résumé share the contact details in `profile`. Project repositories and experience entries also come from the shared content file. The central node uses `/amir-portrait.jpeg`, independently of the homepage photo; change `rootItem.picture` to use another photo.
 
 The original author's personal content, photographs, and analytics are not used. See `src/interactive/NOTICE.md` for attribution, license and integration notes. The original interaction model is preserved, including hover-based tooltips; this is not a separate accessibility redesign.
+
+## Personal assistant
+
+The **Ask Amir** button opens a keyboard-accessible chat with suggested questions, project and CV links, follow-up questions and a reset button. Conversations stay in the page’s memory and disappear on refresh. The assistant does not send messages or book meetings.
+
+`GET /api/assistant` reports the current mode; `POST /api/assistant` accepts `{ "messages": [{ "role": "user", "content": "What have you built?" }] }`. Without credentials, it returns clearly labelled, rule-based answers from `src/content/portfolio.ts`. This mode is a portfolio guide, not a language model. Unknown details direct visitors to Amir.
+
+For AI-generated replies, configure `OPENAI_API_KEY` as a **server-side secret**. Optionally set `OPENAI_MODEL` (default: `gpt-4.1-mini`). The handler uses the [OpenAI Responses API](https://developers.openai.com/api/docs/guides/text), includes the shared portfolio as context and sends only recent conversation turns. It requests `store: false`; provider data-handling policies still apply. Visitors see a disclosure when AI mode is enabled. No keys are sent to the browser and questions are not logged by application code.
+
+- **Local development:** put `OPENAI_API_KEY` and optionally `OPENAI_MODEL` in an ignored `.dev.vars` file, then restart `npm run dev`. Never use a `VITE_` or `NEXT_PUBLIC_` prefix for the key.
+- **Cloudflare:** add `OPENAI_API_KEY` under the Worker’s Settings → Variables and Secrets as a secret, or use `npx wrangler secret put OPENAI_API_KEY`. The existing root Wrangler configuration selects this Worker. Keep secrets out of `wrangler.jsonc` and Git.
+- **Sites:** use the OpenAI Developers key-setup workflow, then configure the key through Sites runtime secrets. A local `.dev.vars` file is not deployed.
+
+Requests are limited to 800 characters per question, 11 alternating conversation messages and 16 KB per request. Cross-origin browser submissions are rejected. The built-in limiter allows 15 questions per minute per IP **per Worker isolate**; it is a best-effort throttle, not a global spending limit. Configure provider project spending limits and Cloudflare rate-limiting rules for public AI use. Provider failures or timeouts fall back to portfolio answers with an explicit notice. Tests mock the provider; a real API key is needed to verify live AI responses.
 

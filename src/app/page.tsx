@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { profile } from "../content/portfolio";
+import PersonalAssistant from "../components/personal-assistant";
 
 export default function Home() {
   return (
@@ -27,11 +28,12 @@ export default function Home() {
             <Link href="/interactive">old website</Link>
           </nav>
           <h1>My name is Amir.</h1>
-          <p><span aria-hidden="true">🎓</span>{" "}I’m studying Computer Science at {profile.university}.</p>
-          <p><span aria-hidden="true">💻</span>{" "}I build backend systems and iOS apps. My recent projects include a compiler, a pharmacy ordering system and a cryptocurrency tracker.</p>
-          <p><span aria-hidden="true">📍</span>{" "}I’m based in London, and open to internships and collaborative projects.</p>
+          <p><span aria-hidden="true">🎓</span>{" "}I’m studying Computer Science at {profile.university}. I’m interested in machine learning.</p>
+          <p><span aria-hidden="true">💻</span>{" "}My recent projects include a Java compiler, a pharmacy ordering system and an iOS cryptocurrency tracker.</p>
+          <p><span aria-hidden="true">📍</span>{" "}I’m based in London and open to internships and collaborative projects.</p>
         </div>
       </div>
+      <PersonalAssistant />
     </main>
   );
 }

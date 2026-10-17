@@ -45,8 +45,9 @@ test("homepage keeps the shorter three-paragraph bio with decorative emojis", as
   assert.equal((bio.match(/<p>/g) ?? []).length, 3);
   assert.match(bio, /I’m studying Computer Science at/);
   assert.match(bio, /City St George’s, University of London/);
-  assert.match(bio, /a compiler, a pharmacy ordering system and a cryptocurrency tracker/);
-  assert.match(bio, /I’m based in London, and open to internships and collaborative projects/);
+  assert.match(bio, /I’m interested in machine learning/);
+  assert.match(bio, /a Java compiler, a pharmacy ordering system and an iOS cryptocurrency tracker/);
+  assert.match(bio, /I’m based in London and open to internships and collaborative projects/);
   for (const emoji of ["🎓", "💻", "📍"]) {
     assert.ok(bio.includes(`<span aria-hidden="true">${emoji}</span>`));
   }

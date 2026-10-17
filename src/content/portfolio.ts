@@ -9,6 +9,8 @@ export const profile = {
   degree: "BSc Computer Science",
   years: "Sep 2024 – Jun 2027",
   academicProgress: "On track to achieve a first-class degree.",
+  interests: ["Machine learning"],
+  availability: "Open to internships and collaborative projects.",
   location: "London, United Kingdom",
   resume: "/Amir-Lajevardi-CV.pdf",
 };
