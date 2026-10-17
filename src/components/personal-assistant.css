@@ -31,25 +31,30 @@
 }
 .assistant-launcher:hover { transform: translateY(-3px); }
 .assistant-greeting {
+  --assistant-bg: #e5ece6;
+  --assistant-ink: #263b30;
+  --assistant-muted: #5e7466;
+  --assistant-line: #c3d0c5;
+  --assistant-soft: #dce7de;
+  --assistant-accent: #245b43;
+  color-scheme: light;
   position: fixed;
   z-index: 11;
   right: max(28px, env(safe-area-inset-right));
   bottom: calc(max(24px, env(safe-area-inset-bottom)) + 136px);
   width: 288px;
   max-width: calc(100vw - 40px);
-  padding: 18px 20px 10px;
+  padding: 18px 20px;
   border: 1px solid var(--assistant-line);
   border-radius: 16px;
   background: var(--assistant-bg);
-  box-shadow: 0 8px 30px #1b39451a;
+  box-shadow: 0 8px 24px #304d3b14;
   animation: assistant-greeting-in 220ms ease-out;
 }
 .assistant-greeting::after { content: ""; position: absolute; right: 49px; bottom: -6px; width: 10px; height: 10px; transform: rotate(45deg); border-right: 1px solid var(--assistant-line); border-bottom: 1px solid var(--assistant-line); background: var(--assistant-bg); }
 .assistant-greeting p { margin: 0; font-size: 13px; line-height: 1.7; }
 .assistant-greeting .assistant-greeting-hello { margin-bottom: 5px; padding-right: 24px; font-size: 16px; }
 .assistant-greeting-dismiss { position: absolute; top: 6px; right: 6px; }
-.assistant-greeting-action { display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 8px 0; border: 0; border-radius: 3px; background: transparent; color: var(--assistant-accent); font: inherit; font-size: 13px; cursor: pointer; }
-.assistant-greeting-action:hover { text-decoration: underline; text-underline-offset: 3px; }
 @keyframes assistant-greeting-in {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
@@ -145,7 +150,7 @@
   .assistant-form textarea { font-size: 16px; }
 }
 @media (prefers-color-scheme: dark) {
-  .assistant-launcher, .assistant-dialog, .assistant-greeting {
+  .assistant-launcher, .assistant-dialog {
     --assistant-bg: #22333c;
     --assistant-ink: #e2eced;
     --assistant-muted: #adbec6;
