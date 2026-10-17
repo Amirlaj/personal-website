@@ -7,7 +7,11 @@ import "./personal-assistant.css";
 
 type DisplayMessage = ChatMessage & Partial<Pick<AssistantReply, "links" | "mode" | "notice">>;
 
-const suggestions = ["What have you built?", "Tell me about your experience", "What are your skills?", "How can I get in touch?"];
+const suggestions = [
+  { label: "Projects", question: "What has Amir built?" },
+  { label: "Experience", question: "Tell me about Amir’s experience" },
+  { label: "Contact", question: "How can I contact Amir?" },
+];
 
 export default function PersonalAssistant() {
   const [open, setOpen] = useState(false);
@@ -123,32 +127,29 @@ export default function PersonalAssistant() {
         <AssistantCharacter />
       </button>
 
-      <dialog ref={dialog} id="personal-assistant" className="assistant-dialog" aria-labelledby="assistant-title" aria-describedby="assistant-subtitle" onCancel={close} onClose={close}>
+      <dialog ref={dialog} id="personal-assistant" className="assistant-dialog" aria-labelledby="assistant-title" aria-describedby="assistant-disclosure" onCancel={close} onClose={close}>
         <div className="assistant-shell">
           <div className="assistant-header">
             <span className="assistant-avatar"><AssistantCharacter /></span>
-            <div className="assistant-heading"><h2 id="assistant-title">Ask Amir</h2><p id="assistant-subtitle">My portfolio assistant</p></div>
-            <button className="assistant-icon-button" type="button" onClick={reset} aria-label="Start a new conversation" title="Start over" disabled={messages.length === 0}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" /></svg>
-            </button>
+            <div className="assistant-heading"><h2 id="assistant-title">Amir’s assistant</h2></div>
+            {messages.length > 0 && <button className="assistant-reset" type="button" onClick={reset}>New chat</button>}
             <button className="assistant-icon-button" type="button" onClick={close} aria-label="Close assistant" title="Close">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
             </button>
           </div>
 
-          <div ref={transcript} className="assistant-transcript">
-            <div className="assistant-welcome">
-              <span className="assistant-eyebrow">A LITTLE MORE ABOUT ME</span>
-              <h3>What would you<br />like to know?</h3>
-              <p>I’m Amir’s assistant. I can help you explore his projects, experience and what he’s working towards.</p>
-              {messages.length === 0 && <div className="assistant-suggestions" aria-label="Suggested questions">
-                {suggestions.map((suggestion) => <button type="button" key={suggestion} onClick={() => send(suggestion)} disabled={pending}><span>{suggestion}</span><span aria-hidden="true">↗</span></button>)}
-              </div>}
-            </div>
+          <div ref={transcript} className={`assistant-transcript${messages.length === 0 ? " assistant-transcript-empty" : ""}`}>
+            {messages.length === 0 && <div className="assistant-welcome">
+              <h3>Hi there.</h3>
+              <p>Ask me about Amir’s projects or experience.</p>
+              <div className="assistant-suggestions" aria-label="Suggested topics">
+                {suggestions.map(({ label, question }) => <button type="button" key={label} onClick={() => send(question)} disabled={pending}>{label}</button>)}
+              </div>
+            </div>}
 
             <div role="log" aria-label="Conversation with Amir’s assistant" aria-live="polite" aria-relevant="additions" className="assistant-messages">
               {messages.map((message, index) => <div className={`assistant-message assistant-message-${message.role}`} key={index}>
-                <span className="assistant-message-author">{message.role === "user" ? "You" : "Amir’s assistant"}</span>
+                <span className="assistant-message-author">{message.role === "user" ? "You" : "Assistant"}</span>
                 {message.notice && <p className="assistant-notice">{message.notice}</p>}
                 <p className="assistant-message-text">{message.content}</p>
                 {!!message.links?.length && <div className="assistant-message-links">{message.links.map((link) => <a key={link.href} href={link.href} target={link.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer">{link.label}<span aria-hidden="true"> ↗</span></a>)}</div>}
@@ -161,10 +162,10 @@ export default function PersonalAssistant() {
           <div className="assistant-bottom">
             <form className="assistant-form" onSubmit={submit}>
               <label className="assistant-sr-only" htmlFor="assistant-question">Ask about Amir</label>
-              <textarea ref={input} id="assistant-question" placeholder="Ask about me or my work…" value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={onKeyDown} rows={1} maxLength={MAX_QUESTION_LENGTH} readOnly={pending} aria-describedby="assistant-disclosure" />
+              <textarea ref={input} id="assistant-question" placeholder="Ask a question…" value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={onKeyDown} rows={1} maxLength={MAX_QUESTION_LENGTH} readOnly={pending} aria-describedby="assistant-disclosure" />
               <button className="assistant-send" type="submit" disabled={!draft.trim() || pending} aria-label="Send question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" /></svg></button>
             </form>
-            <p id="assistant-disclosure" className="assistant-disclosure">{mode === "ai" ? "AI replies may be inaccurate. Questions are sent to OpenAI." : "Answers from my portfolio. Not a live chat."}</p>
+            <p id="assistant-disclosure" className="assistant-disclosure">{mode === "ai" ? "AI replies may be inaccurate. Questions are sent to OpenAI." : "Portfolio answers · Not a live chat"}</p>
           </div>
         </div>
       </dialog>

@@ -1,37 +1,40 @@
 export default function AssistantCharacter() {
   return (
     <svg className="assistant-character" viewBox="0 0 88 96" fill="none" aria-hidden="true" focusable="false">
-      <ellipse cx="44" cy="90" rx="22" ry="3" fill="#243F48" opacity="0.12" />
+      <ellipse cx="44" cy="91" rx="24" ry="3" fill="#243F48" opacity="0.12" />
 
-      {/* Little boots and a soft, rounded body. */}
-      <path d="M31 80v5c0 3 3 4 7 4h3v-9M49 80v9h4c4 0 6-1 6-4v-5" fill="#42656A" />
-      <path d="M28 65c-7 1-12 7-13 13-1 3 2 5 4 4l12-9" fill="#A8C8BD" stroke="#42656A" strokeWidth="1.5" strokeLinejoin="round" />
+      {/* A cream-tipped tail and soft paws keep the silhouette animal-like. */}
+      <path d="M34 84C15 91 4 77 8 61c3-12 11-18 19-21-5 9-5 17 6 23 13 6 15 16 1 21Z" fill="#CB8955" stroke="#805844" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M8 61c3-12 11-18 19-21-4 7-5 13-2 18l-6-2-2 6-4-3-5 2Z" fill="#FFF0D9" />
+      <path d="M31 80v5c0 4 3 5 8 5h3V80M49 80v10h4c5 0 7-1 7-5v-5" fill="#805844" />
+      <path d="M30 63c-7-1-12 3-12 9 0 4 3 6 6 4l8-6" fill="#D99A65" stroke="#805844" strokeWidth="1.5" strokeLinejoin="round" />
       <g className="assistant-character-hand">
-        <path d="M59 67c7 3 11 0 14-8l4-9" stroke="#42656A" strokeWidth="10" strokeLinecap="round" />
-        <path d="M59 67c7 3 11 0 14-8l4-9" stroke="#A8C8BD" strokeWidth="7" strokeLinecap="round" />
-        <path d="m72 50-2-5c-1-3 2-4 3-2l2 3 1-9c0-3 4-3 4 0v6l2-3c2-2 4 0 3 2l-3 10c-2 6-9 5-10-2Z" fill="#E9F0E5" stroke="#42656A" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M59 67c7 3 11-1 14-9l3-8" stroke="#805844" strokeWidth="10" strokeLinecap="round" />
+        <path d="M59 67c7 3 11-1 14-9l3-8" stroke="#D99A65" strokeWidth="7" strokeLinecap="round" />
+        <path d="m71 49-1-5c0-3 3-4 4-1l1-5c1-3 4-2 4 1l1 3c2-3 5-1 4 2l-2 7c-2 6-10 5-11-2Z" fill="#FFF0D9" stroke="#805844" strokeWidth="1.5" strokeLinejoin="round" />
+        <ellipse cx="77" cy="48" rx="2.5" ry="2.2" fill="#D9AA96" />
+        <circle cx="74" cy="43" r="1.1" fill="#D9AA96" />
+        <circle cx="78" cy="42" r="1.1" fill="#D9AA96" />
       </g>
-      <rect x="27" y="58" width="35" height="27" rx="12" fill="#B8D4C9" stroke="#42656A" strokeWidth="1.5" />
-      <path d="M34 76c7 4 15 4 22 0" stroke="#95B9AC" strokeWidth="1.5" strokeLinecap="round" />
-      <circle cx="44.5" cy="69.5" r="4" fill="#F5D894" />
-      <path d="m43 69 1 2 2-3" stroke="#587166" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M31 56c-5 7-8 20-3 27 7 7 26 7 32 0 4-8 0-21-5-27Z" fill="#D99A65" stroke="#805844" strokeWidth="1.5" strokeLinejoin="round" />
+      <ellipse cx="44" cy="72" rx="10" ry="13" fill="#FFF0D9" />
+      <path d="m35 58 1 15 7-3-3-13" fill="#8CAF9F" stroke="#55786A" strokeWidth="1.2" strokeLinejoin="round" />
+      <path d="M29 55c9 5 22 5 30-1l1 7c-10 5-22 5-31 0Z" fill="#A7C4B4" stroke="#55786A" strokeWidth="1.3" strokeLinejoin="round" />
 
-      {/* A slight head tilt gives the assistant a curious expression. */}
-      <g transform="rotate(-5 44 42)">
-        <path d="M44 23V12" stroke="#42656A" strokeWidth="2.5" strokeLinecap="round" />
-        <circle cx="44" cy="9" r="4.5" fill="#F5D894" stroke="#42656A" strokeWidth="1.5" />
-        <rect x="13" y="35" width="9" height="16" rx="4.5" fill="#A8C8BD" stroke="#42656A" strokeWidth="1.5" />
-        <rect x="66" y="35" width="9" height="16" rx="4.5" fill="#A8C8BD" stroke="#42656A" strokeWidth="1.5" />
-        <rect x="18" y="22" width="52" height="42" rx="17" fill="#EDF3E9" stroke="#42656A" strokeWidth="1.7" />
-        <path d="M28 28c7-3 17-3 24-2" stroke="white" strokeWidth="3" strokeLinecap="round" />
-        <rect x="24" y="31" width="40" height="26" rx="10" fill="#294850" />
-        <g className="assistant-character-eyes" fill="#F5F7E9">
-          <rect x="33" y="37" width="5" height="8" rx="2.5" />
-          <rect x="50" y="37" width="5" height="8" rx="2.5" />
+      <g transform="rotate(-4 44 38)">
+        <path d="M20 31V11c0-5 2-6 6-2l11 12c5-2 10-2 15 0L64 9c4-4 6-3 5 3l-1 20c8 9 6 15-4 23L53 62c-6 3-12 3-18 0L23 55c-12-8-14-15-3-24Z" fill="#DFA16B" stroke="#805844" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d="m25 15 1 14 9-4-10-10ZM64 15l-10 10 9 4 1-14Z" fill="#A86E55" />
+        <path d="M17 39c8-6 16-3 22 4 3 3 7 3 10 0 6-7 14-10 22-4-1 10-9 15-17 20l-10 4-10-4c-8-5-16-10-17-20Z" fill="#FFF0D9" />
+        <g className="assistant-character-eyes" fill="#533F38">
+          <ellipse cx="31" cy="35" rx="2.7" ry="4" />
+          <ellipse cx="57" cy="35" rx="2.7" ry="4" />
+          <circle cx="31.7" cy="33.8" r="0.9" fill="#FFF8EB" />
+          <circle cx="57.7" cy="33.8" r="0.9" fill="#FFF8EB" />
         </g>
-        <ellipse cx="29.5" cy="46" rx="3" ry="1.7" fill="#E4AE99" opacity="0.85" />
-        <ellipse cx="58.5" cy="46" rx="3" ry="1.7" fill="#E4AE99" opacity="0.85" />
-        <path d="M40 48c2 3 6 3 8 0" stroke="#F5F7E9" strokeWidth="1.7" strokeLinecap="round" />
+        <ellipse cx="25" cy="44" rx="3.5" ry="1.8" fill="#E6B39A" />
+        <ellipse cx="63" cy="44" rx="3.5" ry="1.8" fill="#E6B39A" />
+        <path d="M40 45c2-2 6-2 8 0l-4 4-4-4Z" fill="#533F38" stroke="#533F38" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M44 49v3m0 0c-2 3-5 3-7 0m7 0c2 3 5 3 7 0" stroke="#805844" strokeWidth="1.5" strokeLinecap="round" />
       </g>
     </svg>
   );
