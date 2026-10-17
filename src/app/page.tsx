@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { profile } from "../content/portfolio";
-import PersonalAssistant from "../components/personal-assistant";
 
 export default function Home() {
   return (
@@ -33,7 +32,6 @@ export default function Home() {
           <p><span aria-hidden="true">📍</span>{" "}I’m based in London and open to internships and collaborative projects.</p>
         </div>
       </div>
-      <PersonalAssistant />
     </main>
   );
 }
