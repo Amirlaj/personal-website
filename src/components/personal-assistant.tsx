@@ -15,6 +15,7 @@ const suggestions = [
 
 export default function PersonalAssistant() {
   const [open, setOpen] = useState(false);
+  const [greetingVisible, setGreetingVisible] = useState(true);
   const [messages, setMessages] = useState<DisplayMessage[]>([]);
   const [draft, setDraft] = useState("");
   const [pending, setPending] = useState(false);
@@ -46,6 +47,16 @@ export default function PersonalAssistant() {
     const element = transcript.current;
     if (element) element.scrollTop = element.scrollHeight;
   }, [messages, pending, error, open]);
+
+  function openAssistant() {
+    setGreetingVisible(false);
+    setOpen(true);
+  }
+
+  function dismissGreeting() {
+    setGreetingVisible(false);
+    launcher.current?.focus({ preventScroll: true });
+  }
 
   function close() {
     dialog.current?.close();
@@ -123,7 +134,16 @@ export default function PersonalAssistant() {
 
   return (
     <>
-      <button ref={launcher} className="assistant-launcher" type="button" aria-label="Open Amir’s assistant" aria-haspopup="dialog" aria-controls="personal-assistant" aria-expanded={open} onClick={() => setOpen(true)}>
+      {greetingVisible && <aside className="assistant-greeting" aria-label="Welcome from Amir’s assistant">
+        <button className="assistant-icon-button assistant-greeting-dismiss" type="button" aria-label="Dismiss welcome message" onClick={dismissGreeting}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+        <p className="assistant-greeting-hello">Hi! <span aria-hidden="true">👋</span></p>
+        <p id="assistant-greeting-message">I’m Amir’s new personal assistant. I can help you explore his projects. Any questions?</p>
+        <button className="assistant-greeting-action" type="button" aria-haspopup="dialog" aria-controls="personal-assistant" onClick={openAssistant}>Ask a question <span aria-hidden="true">↗</span></button>
+      </aside>}
+
+      <button ref={launcher} className="assistant-launcher" type="button" aria-label="Open Amir’s assistant" aria-describedby={greetingVisible ? "assistant-greeting-message" : undefined} aria-haspopup="dialog" aria-controls="personal-assistant" aria-expanded={open} onClick={openAssistant}>
         <AssistantCharacter />
       </button>
 
