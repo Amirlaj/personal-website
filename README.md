@@ -117,7 +117,7 @@ The original author's personal content, photographs, and analytics are not used.
 
 ## Personal assistant
 
-The floating fox opens a compact, keyboard-accessible chat with Projects, Experience and Contact shortcuts, project and CV links, follow-up questions and a New chat button. The fox blinks and waves on hover or keyboard focus, with reduced-motion support. Conversations stay in the page’s memory and disappear on refresh. The assistant does not send messages or book meetings.
+The floating blue dot character opens a compact, keyboard-accessible chat with Projects, Experience and Contact shortcuts, project and CV links, follow-up questions and a New chat button. The character blinks and waves on hover or keyboard focus, with reduced-motion support. Conversations stay in the page’s memory and disappear on refresh. The assistant does not send messages or book meetings.
 
 `GET /api/assistant` reports the current mode; `POST /api/assistant` accepts `{ "messages": [{ "role": "user", "content": "What have you built?" }] }`. Without credentials, it returns clearly labelled, rule-based answers from `src/content/portfolio.ts`. This mode is a portfolio guide, not a language model. Unknown details direct visitors to Amir.
 

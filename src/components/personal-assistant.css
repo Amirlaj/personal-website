@@ -31,7 +31,7 @@
 .assistant-launcher:hover { transform: translateY(-3px); }
 .assistant-character { display: block; width: 100%; height: 100%; overflow: visible; }
 .assistant-character-eyes { transform-box: fill-box; transform-origin: center; animation: assistant-blink 7s infinite; }
-.assistant-character-hand { transform-origin: 61px 68px; }
+.assistant-character-hand { transform-origin: 65px 56px; }
 .assistant-launcher:is(:hover, :focus-visible) .assistant-character-hand { animation: assistant-wave 700ms ease-in-out 2; }
 
 @keyframes assistant-blink {
