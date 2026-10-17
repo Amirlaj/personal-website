@@ -119,8 +119,8 @@ export default function PersonalAssistant() {
 
   return (
     <>
-      <button ref={launcher} className="assistant-launcher" type="button" aria-haspopup="dialog" aria-controls="personal-assistant" aria-expanded={open} onClick={() => setOpen(true)}>
-        <AssistantCharacter /><span>Ask Amir</span>
+      <button ref={launcher} className="assistant-launcher" type="button" aria-label="Open Amir’s assistant" aria-haspopup="dialog" aria-controls="personal-assistant" aria-expanded={open} onClick={() => setOpen(true)}>
+        <AssistantCharacter />
       </button>
 
       <dialog ref={dialog} id="personal-assistant" className="assistant-dialog" aria-labelledby="assistant-title" aria-describedby="assistant-subtitle" onCancel={close} onClose={close}>

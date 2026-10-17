@@ -16,21 +16,20 @@
   z-index: 10;
   right: max(28px, env(safe-area-inset-right));
   bottom: max(24px, env(safe-area-inset-bottom));
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  padding: 3px 21px 3px 7px;
-  border: 1px solid #c4d2d7;
-  border-radius: 40px;
-  background: var(--assistant-bg);
-  box-shadow: 0 4px 20px #1b394511;
-  font-size: 13px;
+  display: block;
+  width: 112px;
+  height: 122px;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  appearance: none;
+  background: transparent;
+  box-shadow: none;
   cursor: pointer;
-  transition: box-shadow 150ms, transform 150ms;
+  transition: transform 150ms;
 }
-.assistant-launcher:hover { transform: translateY(-2px); box-shadow: 0 5px 24px #1b394522; }
+.assistant-launcher:hover { transform: translateY(-3px); }
 .assistant-character { display: block; width: 100%; height: 100%; overflow: visible; }
-.assistant-launcher > .assistant-character { width: 56px; height: 61px; flex-shrink: 0; }
 .assistant-character-eyes { transform-box: fill-box; transform-origin: center; animation: assistant-blink 7s infinite; }
 .assistant-character-hand { transform-origin: 61px 68px; }
 .assistant-launcher:is(:hover, :focus-visible) .assistant-character-hand { animation: assistant-wave 700ms ease-in-out 2; }
@@ -109,8 +108,8 @@
 .assistant-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
 @media (max-width: 760px) {
-  .home-page { padding-bottom: 104px; }
-  .assistant-launcher { right: 20px; bottom: max(18px, env(safe-area-inset-bottom)); }
+  .home-page { padding-bottom: 150px; }
+  .assistant-launcher { width: 96px; height: 105px; right: 20px; bottom: max(18px, env(safe-area-inset-bottom)); }
 }
 @media (max-width: 480px) {
   .assistant-dialog { inset: auto 12px max(12px, env(safe-area-inset-bottom)) 12px; width: auto; max-width: none; height: 640px; max-height: calc(100dvh - 24px - env(safe-area-inset-bottom)); border-radius: 15px; }
@@ -128,7 +127,7 @@
     --assistant-soft: #2c414c;
     --assistant-accent: #82afb6;
   }
-  .assistant-launcher, .assistant-form { border-color: #4a626e; }
+  .assistant-form { border-color: #4a626e; }
   .assistant-send { color: #16272e; }
   .assistant-dialog::backdrop { background: #080e1460; }
 }
