@@ -1,6 +1,6 @@
 # Amir Lajevardi — Personal Portfolio
 
-A simple introduction page, with a portrait-and-text layout inspired by [Tara Rezaei's website](https://www.tarark.com/), using original markup, styling and Amir's own content. The links above the introduction text include the résumé, LinkedIn, email and “old website”. They wrap on small screens. The old website (interactive résumé) opens at `/interactive` and includes education, projects with repository links, skills and experience from the current CV.
+A simple introduction page, with a portrait-and-text layout inspired by [Tara Rezaei's website](https://www.tarark.com/), using original markup, styling and Amir's own content. The links above the introduction text include the résumé, LinkedIn, email and “old website”. They wrap on small screens. The old website (interactive résumé) opens at `/interactive` and includes education, research and academic involvement, projects with repository links, technical skills, the ETHGlobal award and certifications from the current CV.
 
 The interactive résumé uses [Shayan Pardis's original D3 implementation](https://github.com/Shayan-P/Shayan-P.github.io), under its ISC license. It lives in `src/interactive/` and is built into `public/original-portfolio/`. The `/interactive` page embeds it full-screen so its original styles and behavior remain isolated, with a link back to the homepage.
 
@@ -10,7 +10,7 @@ The interactive résumé uses [Shayan Pardis's original D3 implementation](https
 src/
   app/                Homepage, interactive route, page metadata and global CSS
   components/         Personal assistant chat and its responsive styles
-  content/            Shared profile, projects, skills and links
+  content/            Shared profile, projects, research, awards, skills and links
   lib/                Portfolio answers, chat types and AI instructions
   interactive/        D3 graph source, icons, styling and upstream licence
   worker/             Cloudflare Worker entry point and assistant API
@@ -99,19 +99,21 @@ References: [Workers build settings](https://developers.cloudflare.com/workers/c
 
 ## Update the content
 
-- Personal details, projects, experience and links: `src/content/portfolio.ts`
+- Personal details, projects, research, awards, certifications, skills and links: `src/content/portfolio.ts`
 - Homepage introduction: `src/app/page.tsx`
 - Homepage styling: `src/app/globals.css`
-- Homepage portrait: put a photo in `public/` and set `profile.portrait` to its URL (e.g. `/amir.jpg`); initials are shown until then
+- Homepage portrait: `public/amir-home.jpg`. To change it, put a photo in `public/` and set `profile.portrait` to its URL; the frame is 16:21 and crops with `object-fit: cover`, so a portrait-shaped photo needs no CSS changes. Initials are shown if `profile.portrait` is empty
 - Tree topics, descriptions and node pictures: `src/interactive/data.ts`
 - Circle illustrations and padded brand logos: `src/interactive/node-art.ts`; assets and source credits: `public/node-art/`
 - Original graph renderer and interactions: `src/interactive/visualization.ts`
 - Original tooltip: `src/interactive/tooltip.ts`
 - Original styling: `src/interactive/style.css`
 - Page title and sharing information: `src/app/layout.tsx`
-- Résumé download: `public/Amir-Lajevardi-CV.pdf`
+- Résumé download: `public/Amir-Lajevardi-CV.pdf` — replace this file to publish a new CV, keeping the filename so existing links keep working
 
-The homepage and interactive résumé share the contact details in `profile`. Project repositories and experience entries also come from the shared content file. The central node uses `/amir-portrait.jpeg`, independently of the homepage photo; change `rootItem.picture` to use another photo.
+When the CV changes, update `src/content/portfolio.ts` to match it. The homepage, interactive résumé tree and assistant answers all read from that file, and the tests in `tests/` assert the current CV's wording, node count and repository links.
+
+The homepage and interactive résumé share the contact details in `profile`. Project repositories, research, awards and certifications also come from the shared content file. The central node uses `/amir-portrait.jpeg`, independently of the homepage photo; change `rootItem.picture` to use another photo.
 
 The original author's personal content, photographs, and analytics are not used. See `src/interactive/NOTICE.md` for attribution, license and integration notes. The original interaction model is preserved, including hover-based tooltips; this is not a separate accessibility redesign.
 
@@ -119,7 +121,7 @@ The original author's personal content, photographs, and analytics are not used.
 
 The floating blue dot character lives in the “old website” section at `/interactive`. On arrival, a dismissible welcome bubble invites visitors to ask about Amir’s projects. Opening the chat or dismissing the bubble hides it for the rest of that page visit. It opens a compact, keyboard-accessible chat with Projects, Experience and Contact shortcuts, project and CV links, follow-up questions and a New chat button. The character blinks and waves on hover or keyboard focus, with reduced-motion support. Conversations stay in the page’s memory and disappear on refresh. The assistant does not send messages or book meetings.
 
-`GET /api/assistant` reports the current mode; `POST /api/assistant` accepts `{ "messages": [{ "role": "user", "content": "What have you built?" }] }`. Without credentials, it returns clearly labelled, rule-based answers from `src/content/portfolio.ts`. This mode is a portfolio guide, not a language model. Unknown details direct visitors to Amir.
+`GET /api/assistant` reports the current mode; `POST /api/assistant` accepts `{ "messages": [{ "role": "user", "content": "What have you built?" }] }`. Without credentials, it returns clearly labelled, rule-based answers from `src/content/portfolio.ts`, covering projects, research, skills, education, certifications, languages and contact details. This mode is a portfolio guide, not a language model. Unknown details direct visitors to Amir.
 
 For AI-generated replies, configure `OPENAI_API_KEY` as a **server-side secret**. Optionally set `OPENAI_MODEL` (default: `gpt-4.1-mini`). The handler uses the [OpenAI Responses API](https://developers.openai.com/api/docs/guides/text), includes the shared portfolio as context and sends only recent conversation turns. It requests `store: false`; provider data-handling policies still apply. Visitors see a disclosure when AI mode is enabled. No keys are sent to the browser and questions are not logged by application code.
 

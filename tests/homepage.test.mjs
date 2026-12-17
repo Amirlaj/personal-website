@@ -15,7 +15,7 @@ async function render(path) {
 test("homepage groups all four links at the top of the introduction text column", async () => {
   const html = await render("/");
   assert.match(html, /My name is Amir\./);
-  assert.match(html, /<img[^>]*src="\/amir-alpine\.png"/);
+  assert.match(html, /<img[^>]*src="\/amir-home\.jpg"/);
   assert.doesNotMatch(html, /class="portrait-placeholder"/);
   assert.match(html, /mailto:amir\.lajevardi84@gmail\.com/);
   assert.match(html, /href="\/Amir-Lajevardi-CV\.pdf"/);
@@ -38,18 +38,15 @@ test("interactive route preserves the original résumé and offers a return link
   assert.match(html, /href="\/"[^>]*>← Back to home/);
 });
 
-test("homepage keeps the shorter three-paragraph bio with decorative emojis", async () => {
+test("homepage keeps the short two-paragraph bio with decorative emojis", async () => {
   const html = await render("/");
   const bio = html.match(/<h1>My name is Amir\.<\/h1>([\s\S]*?)<\/div>/)?.[1];
   assert.ok(bio);
-  assert.equal((bio.match(/<p>/g) ?? []).length, 3);
-  assert.match(bio, /I’m studying Computer Science at/);
-  assert.match(bio, /City St George’s, University of London/);
-  assert.match(bio, /I’m interested in machine learning/);
-  assert.match(bio, /a Java compiler, a pharmacy ordering system and an iOS cryptocurrency tracker/);
-  assert.match(bio, /I’m based in London and open to internships and collaborative projects/);
-  for (const emoji of ["🎓", "💻", "📍"]) {
+  assert.equal((bio.match(/<p>/g) ?? []).length, 2);
+  assert.match(bio, /I’m an enthusiast in research and machine learning/);
+  assert.match(bio, /I recently won at ETHGlobal/);
+  for (const emoji of ["🔬", "🏆"]) {
     assert.ok(bio.includes(`<span aria-hidden="true">${emoji}</span>`));
   }
-  assert.doesNotMatch(bio, /Encode AI Hackathon|tutor GCSE/);
+  assert.doesNotMatch(bio, /Encode AI Hackathon|tutor GCSE|mesh contraction/);
 });

@@ -11,7 +11,7 @@ test("Cloudflare build contains a Worker and its static asset directory", () => 
   assert.equal(config.assets.binding, "ASSETS");
   assert.equal(resolve("dist/server", config.assets.directory), resolve("dist/client"));
   for (const asset of [
-    "amir-alpine.png", "amir-portrait.jpeg", "Amir-Lajevardi-CV.pdf",
+    "amir-home.jpg", "amir-portrait.jpeg", "Amir-Lajevardi-CV.pdf",
     "favicon.svg", "og.png", "fonts/noto-sans-300.ttf", "fonts/noto-sans-400.ttf",
     "fonts/OFL.txt", "node-art/city-logo.png", "node-art/DEVICON-LICENSE.txt",
     "node-art/SOURCES.txt", "original-portfolio/index.html", "original-portfolio/LICENSE.txt",

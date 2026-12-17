@@ -27,7 +27,7 @@ test("original résumé tree contains Amir's content and valid image nodes", asy
     }
   }
   walk(getTree());
-  assert.equal(nodes.length, 26);
+  assert.equal(nodes.length, 31);
   assert.equal(nodes[0].picture, "/amir-portrait.jpeg");
   assert.ok(existsSync(`public${nodes[0].picture}`));
   assert.equal(nodes.find(node => node.description.includes("BSc Computer Science")).picture, "/node-art/city-logo.png");
@@ -47,15 +47,19 @@ test("original résumé tree contains Amir's content and valid image nodes", asy
   const descriptions = nodes.map((node) => node.description).join(" ");
   for (const text of [
     "Amir Lajevardi", "amir.lajevardi84@gmail.com", "Amir-Lajevardi-CV.pdf",
-    "LPL26 Compiler", "InfoPharma Ordering System", "iOS Cryptocurrency App",
-    "Computer Networks", "2D Java Game", "Software Engineering Intern", "ETHGlobal",
-    "Uniswap Foundation", "Mathematics &amp; Computer Science", "cURL", "Collingham College",
-    "Sep 2024 – Oct 2025", "linkedin.com/in/amirlajevardi/", "github.com/Amirlaj",
+    "Neural Network for Forest Cover Classification", "Distributed Key–Value Network",
+    "LPL26 Compiler", "InfoPharma Ordering System", "iOS Cryptocurrency Tracker",
+    "2D Java Platform Game", "Who Funds Whom?", "360Giving", "AI Research Reading Group",
+    "ETHGlobal", "Uniswap Foundation", "Private Tutor in Mathematics and Computer Science",
+    "Mathematics for Machine Learning", "Collingham College", "Theory of Computation",
+    "Mandarin (HSK 2)", "Sep 2024 – Oct 2025", "linkedin.com/in/amirlajevardi/", "github.com/Amirlaj",
   ]) {
     assert.ok(descriptions.includes(text), text);
   }
-  assert.equal((descriptions.match(/>View repository ↗<\/a>/g) ?? []).length, 5);
+  assert.equal((descriptions.match(/>View repository ↗<\/a>/g) ?? []).length, 6);
   assert.doesNotMatch(descriptions, /shayan|mit\.edu|sharif|Healthcare AI Assistant|Encode AI Hackathon|Ongoing|BEng/i);
+  // Dropped from the current CV: the remote internship and the cURL contribution.
+  assert.doesNotMatch(descriptions, /mesh contraction|Software Engineering Intern|cURL|Core Data/i);
   assert.ok(existsSync("public/Amir-Lajevardi-CV.pdf"));
 });
 

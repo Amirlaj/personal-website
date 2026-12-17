@@ -22,8 +22,8 @@ test("assistant reports portfolio mode without exposing configuration", async ()
 test("all starter questions have useful portfolio answers and links", async () => {
   for (const [question, expected, link] of [
     ["What have you built?", /LPL26 Compiler/, "https://github.com/Amirlaj/LPL26-Compiler"],
-    ["Tell me about your experience", /mesh contraction algorithm/, "/Amir-Lajevardi-CV.pdf"],
-    ["What are your skills?", /Java, Swift, SQL/, "https://github.com/Amirlaj"],
+    ["Tell me about your experience", /Who Funds Whom\? Matching Charities to Their Funders/, "/Amir-Lajevardi-CV.pdf"],
+    ["What are your skills?", /Python, Java, C\+\+, JavaScript, Swift, SQL/, "https://github.com/Amirlaj"],
     ["How can I get in touch?", /amir\.lajevardi84@gmail\.com/, "mailto:amir.lajevardi84@gmail.com"],
   ]) {
     const response = await ask([user(question)]);
@@ -38,13 +38,31 @@ test("all starter questions have useful portfolio answers and links", async () =
 test("specific project questions and follow-ups stay grounded", async () => {
   const messages = [user("Tell me about the compiler")];
   const first = await (await ask(messages)).json();
-  assert.match(first.reply, /60 JUnit/);
+  assert.match(first.reply, /abstract syntax tree/);
   messages.push({ role: "assistant", content: first.reply }, user("How was it tested?"));
   const followUp = await (await ask(messages)).json();
-  assert.match(followUp.reply, /60 JUnit/);
+  assert.match(followUp.reply, /abstract syntax tree/);
   assert.equal(followUp.links[0].href, "https://github.com/Amirlaj/LPL26-Compiler");
   messages[messages.length - 1] = user("What is the weather tomorrow?");
   assert.match((await (await ask(messages)).json()).reply, /don’t have that detail/);
+});
+
+test("the current CV's research, certifications and languages are answerable", async () => {
+  for (const [question, expected] of [
+    ["What is his dissertation about?", /360Giving identifiers/],
+    ["Does he have any certifications?", /Imperial College London via Coursera/],
+    ["Tell me about the reading group", /AI safety and applications of AI in medicine/],
+    ["What languages does he speak?", /Mandarin \(HSK 2\)/],
+    ["Tell me about the neural network", /inverted dropout/],
+    ["How does the key-value network find peers?", /iterative nearest-node lookup/],
+  ]) {
+    const data = await (await ask([user(question)])).json();
+    assert.match(data.reply, expected);
+  }
+  // Work the new CV no longer lists must not come back from an older portfolio.
+  for (const question of ["Tell me about your experience", "What have you built?", "Tell me about his internship"]) {
+    assert.doesNotMatch((await (await ask([user(question)])).json()).reply, /mesh contraction|cURL/i);
+  }
 });
 
 test("missing facts and availability do not create commitments", async () => {
@@ -103,7 +121,7 @@ test("AI uses server credentials, trusted portfolio context and stateless Respon
   assert.equal(payload.model, "test-model");
   assert.equal(payload.store, false);
   assert.equal(payload.max_output_tokens, 500);
-  assert.match(payload.instructions, /60 JUnit/);
+  assert.match(payload.instructions, /86 JUnit and Mockito tests/);
   assert.match(payload.instructions, /cannot send messages/);
   assert.deepEqual(payload.input, [user("Tell me about his compiler")]);
   assert.doesNotMatch(JSON.stringify(data), /test-server-secret/);

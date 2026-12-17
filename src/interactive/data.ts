@@ -1,5 +1,5 @@
 import * as assert from "assert";
-import { experience, profile, projects, skills } from "../content/portfolio";
+import { awards, certifications, languages, profile, projects, research, skillGroups, societies } from "../content/portfolio";
 import { artwork } from "./node-art";
 
 type CVInfo = {
@@ -78,25 +78,49 @@ const education = addItem({
 }, rootItem);
 
 addItem({
-    description: `<strong>${escapeHtml(profile.university)}</strong><br>${escapeHtml(profile.degree)}<br>${escapeHtml(profile.years)}<p>${escapeHtml(profile.academicProgress)}</p>`,
+    description: `<strong>${escapeHtml(profile.university)}</strong><br>${escapeHtml(profile.degree)}<br>${escapeHtml(profile.years)}<p>${escapeHtml(profile.academicProgress)}</p><p>Relevant modules: ${profile.modules.map(escapeHtml).join(", ")}.</p>`,
     picture: artwork.city,
 }, education);
 
 addItem({
-    description: "<strong>Collingham College</strong><br>Aug 2023 – May 2024<p>One-year A-level programme; awarded a scholarship.</p>",
+    description: "<strong>Collingham College</strong><br>Aug 2023 – May 2024<p>Awarded a scholarship for academic excellence for the one-year A-level programme. Subjects included Mathematics, Further Mathematics, Computer Science and Physics.</p>",
     picture: artwork.computer,
 }, education);
 
+addItem({
+    description: `<strong>Languages &amp; societies</strong><p>${languages.map(escapeHtml).join(" · ")}</p><p>Societies: ${societies.map(escapeHtml).join(", ")}.</p>`,
+    picture: artwork.societies,
+}, education);
+
+const researchNode = addItem({
+    description: "Final-year dissertation, a weekly AI research reading group and tutoring.",
+    picture: artwork.research,
+}, rootItem);
+
+const researchPictures: Record<string, string> = {
+    dissertation: artwork.dissertation,
+    "reading-group": artwork.readingGroup,
+    tutoring: artwork.tutoring,
+};
+
+research.forEach((entry) => {
+    addItem({
+        picture: researchPictures[entry.id] ?? artwork.research,
+        description: `<strong>${escapeHtml(entry.title)}</strong><br>${escapeHtml(entry.dates)} · ${escapeHtml(entry.subtitle)}<p>${escapeHtml(entry.description)}</p>`,
+    }, researchNode);
+});
+
 const projectNode = addItem({
-    description: "Recent projects in compilers, backend systems, iOS, networking and games. Explore a project for details and its repository.",
+    description: "Recent projects in machine learning, distributed systems, compilers, backend systems, iOS and games. Explore a project for details and its repository.",
     picture: artwork.projects,
 }, rootItem);
 
 const projectPictures: Record<string, string> = {
+    "neural-network": artwork.neuralNetwork,
+    "key-value": artwork.networks,
     compiler: artwork.compiler,
     pharmacy: artwork.healthcare,
     crypto: artwork.ios,
-    networks: artwork.networks,
     game: artwork.game,
 };
 
@@ -108,42 +132,37 @@ projects.forEach((project) => {
 });
 
 const skillNode = addItem({
-    description: `My technical toolkit: ${skills.map(escapeHtml).join(", ")}.`,
+    description: skillGroups.map((group) => `<p><strong>${escapeHtml(group.title)}</strong><br>${group.items.map(escapeHtml).join(", ")}.</p>`).join(""),
     picture: artwork.skills,
 }, rootItem);
 
 for (const [description, picture] of [
-    ["Java · Spring Boot · REST APIs · JWT authentication · Role-based access control", artwork.java],
-    ["Swift · SwiftUI · MVVM · Combine · Core Data · TestFlight", artwork.swift],
-    ["SQL · Schema design · Entity–relationship modelling", artwork.sql],
+    ["Python · NumPy · scikit-learn · FastAPI", artwork.python],
+    ["Java · Spring Boot · JUnit · Mockito", artwork.java],
+    ["Swift · SwiftUI · MVVM · Combine", artwork.swift],
     ["JavaScript · Node.js · Express · MongoDB", artwork.javascript],
-    ["Testing and collaboration · JUnit · Mockito · Git · GitHub", artwork.testing],
+    ["SQL · MySQL · Relational schema design", artwork.sql],
+    ["Git &amp; GitHub · REST APIs · UML · Agile development", artwork.testing],
 ]) {
     addItem({ picture, description }, skillNode);
 }
 
-const experienceNode = addItem({
-    picture: artwork.experience,
-    description: "Software engineering, hackathons, tutoring and open-source contributions.",
+const awardNode = addItem({
+    picture: artwork.award,
+    description: "A hackathon prize, team leadership and machine-learning certifications.",
 }, rootItem);
 
-const experiencePictures: Record<string, string> = {
-    internship: artwork.geometry,
-    hackathon: artwork.hackathon,
-    tutoring: artwork.tutoring,
-};
-
-experience.forEach((entry) => {
+awards.forEach((entry) => {
     addItem({
-        picture: experiencePictures[entry.id] ?? artwork.experience,
-        description: `<strong>${escapeHtml(entry.title)}</strong><br>${escapeHtml(entry.dates)} · ${escapeHtml(entry.location)}<p>${escapeHtml(entry.description)}</p>`,
-    }, experienceNode);
+        picture: artwork.hackathon,
+        description: `<strong>${escapeHtml(entry.title)}</strong><br>${escapeHtml(entry.dates)} · ${escapeHtml(entry.subtitle)}<p>${escapeHtml(entry.description)}</p>`,
+    }, awardNode);
 });
 
 addItem({
-    picture: artwork.opensource,
-    description: "<strong>Open-source contributions</strong><p>Contributed to cURL, the command-line tool and library for transferring data over URLs.</p>",
-}, experienceNode);
+    picture: artwork.certification,
+    description: `<strong>Certifications</strong>${certifications.map((entry) => `<p>${escapeHtml(entry.title)} — ${escapeHtml(entry.issuer)}, ${escapeHtml(entry.dates)}${entry.description ? `. ${escapeHtml(entry.description)}` : ""}</p>`).join("")}`,
+}, awardNode);
 
 const social = addItem({
     picture: artwork.contact,
