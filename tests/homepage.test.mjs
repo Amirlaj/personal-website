@@ -38,15 +38,25 @@ test("interactive route preserves the original résumé and offers a return link
   assert.match(html, /href="\/"[^>]*>← Back to home/);
 });
 
-test("homepage keeps the short two-paragraph bio with decorative emojis", async () => {
+test("homepage keeps the short two-paragraph bio, now without emojis", async () => {
   const html = await render("/");
   const bio = html.match(/<h1>My name is Amir\.<\/h1>([\s\S]*?)<\/div>/)?.[1];
   assert.ok(bio);
   assert.equal((bio.match(/<p>/g) ?? []).length, 2);
   assert.match(bio, /I’m an enthusiast in research and machine learning/);
   assert.match(bio, /I recently won at ETHGlobal/);
-  for (const emoji of ["🔬", "🏆"]) {
-    assert.ok(bio.includes(`<span aria-hidden="true">${emoji}</span>`));
-  }
+  assert.doesNotMatch(bio, /aria-hidden="true"/);
+  assert.doesNotMatch(bio, /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u);
   assert.doesNotMatch(bio, /Encode AI Hackathon|tutor GCSE|mesh contraction/);
+});
+
+test("homepage lists what Amir is working on now as plain text lines", async () => {
+  const html = await render("/");
+  const nowList = html.match(/<ul class="now"[^>]*>([\s\S]*?)<\/ul>/)?.[1];
+  assert.ok(nowList);
+  assert.equal((nowList.match(/<li>/g) ?? []).length, 3);
+  assert.match(nowList, /final-year dissertation/);
+  assert.match(nowList, /AI safety papers/);
+  assert.match(nowList, /City St George’s, University of London/);
+  assert.ok(html.indexOf("I recently won at ETHGlobal") < html.indexOf('<ul class="now"'));
 });

@@ -23,6 +23,12 @@ export const profile = {
   resume: "/Amir-Lajevardi-CV.pdf",
 };
 
+export const now = [
+  "I’m writing my final-year dissertation, matching charities to the funders behind them.",
+  "I read AI safety papers each week with a research reading group in London.",
+  "I’m finishing my BSc in Computer Science at City St George’s, University of London.",
+];
+
 export const projects = [
   {
     id: "neural-network",

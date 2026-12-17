@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { profile } from "../content/portfolio";
+import { now, profile } from "../content/portfolio";
 
 export default function Home() {
   return (
@@ -9,7 +9,7 @@ export default function Home() {
         <div className="portrait-column">
           {profile.portrait ? (
             <div className="portrait-frame">
-              <Image className="portrait" src={profile.portrait} alt={profile.name} width={320} height={420} unoptimized priority />
+              <Image className="portrait" src={profile.portrait} alt={profile.name} width={270} height={354} unoptimized priority />
             </div>
           ) : (
             <div className="portrait-placeholder" role="img" aria-label="AL — Amir Lajevardi's initials, a placeholder for his portrait">
@@ -27,8 +27,13 @@ export default function Home() {
             <Link href="/interactive">old website</Link>
           </nav>
           <h1>My name is Amir.</h1>
-          <p><span aria-hidden="true">🔬</span>{" "}I’m an enthusiast in research and machine learning.</p>
-          <p><span aria-hidden="true">🏆</span>{" "}I recently won at ETHGlobal.</p>
+          <p>I’m an enthusiast in research and machine learning.</p>
+          <p>I recently won at ETHGlobal.</p>
+          <ul className="now" aria-label="What I’m working on now">
+            {now.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </main>

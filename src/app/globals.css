@@ -46,7 +46,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; border-r
 
 .introduction {
   display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
+  grid-template-columns: 270px minmax(0, 1fr);
   gap: 48px;
   align-items: start;
 }
@@ -80,6 +80,17 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; border-r
 .introduction-copy h1 { margin-bottom: 25px; }
 .introduction-copy p + p { margin-top: 25px; }
 
+.now {
+  margin: 25px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 2;
+  letter-spacing: normal;
+}
+.now li + li { margin-top: 25px; }
+
 .personal-links { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 0 24px; margin-bottom: 24px; font-size: 0.9rem; }
 .personal-links a { padding-block: 10px; white-space: nowrap; }
 
@@ -110,8 +121,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; border-r
 @media (max-width: 760px) {
   .home-page { width: min(100%, 550px); padding: 48px 26px 30px; }
   .introduction { grid-template-columns: 1fr; gap: 34px; }
-  .portrait-column { max-width: 300px; }
-  .introduction-copy h1, .introduction-copy p { font-size: 16px; line-height: 1.9; }
+  .portrait-column { max-width: 250px; }
+  .introduction-copy h1, .introduction-copy p, .now { font-size: 16px; line-height: 1.9; }
   .personal-links { justify-content: space-between; margin-bottom: 24px; gap: 14px; font-size: 12px; }
 }
 
