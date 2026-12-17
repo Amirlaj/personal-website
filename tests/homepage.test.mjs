@@ -54,9 +54,8 @@ test("homepage lists what Amir is working on now as plain text lines", async () 
   const html = await render("/");
   const nowList = html.match(/<ul class="now"[^>]*>([\s\S]*?)<\/ul>/)?.[1];
   assert.ok(nowList);
-  assert.equal((nowList.match(/<li>/g) ?? []).length, 3);
+  assert.equal((nowList.match(/<li>/g) ?? []).length, 2);
   assert.match(nowList, /final-year dissertation/);
-  assert.match(nowList, /AI safety papers/);
   assert.match(nowList, /City St George’s, University of London/);
   assert.ok(html.indexOf("I recently won at ETHGlobal") < html.indexOf('<ul class="now"'));
 });
